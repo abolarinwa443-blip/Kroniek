@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRONIEK — Fashion for the Wild at Heart</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080808;--black-lt:#111111;--black-md:#1a1a1a;--black-panel:#242424;
+  --red:#c8203a;--red-lt:#e03050;--red-pale:rgba(200,32,58,0.12);
+  --off-white:#f0ede8;--warm-grey:#9a9590;--mid-grey:#5a5550;--light-grey:#3a3530;
+  --border:rgba(240,237,232,0.08);--border-md:rgba(240,237,232,0.14);
+  --shadow:0 8px 48px rgba(0,0,0,0.5);--shadow-sm:0 2px 20px rgba(0,0,0,0.3);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--off-white);overflow-x:hidden;}
+
+/* ANNOUNCE */
+.announce{background:var(--red);padding:10px 20px;text-align:center;position:relative;z-index:10;overflow:hidden;}
+.announce-track{display:inline-flex;white-space:nowrap;animation:atick 28s linear infinite;}
+.at-item{font-family:'Anton',sans-serif;font-size:13px;letter-spacing:2px;
+  color:rgba(255,255,255,0.85);padding:0 32px;text-transform:uppercase;}
+.at-sep{color:rgba(255,255,255,0.3);font-size:10px;margin:0 -8px;}
+@keyframes atick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,8,0.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;height:70px;}
+.nav-logo{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:4px;
+  color:var(--off-white);text-transform:uppercase;}
+.nav-links{display:flex;list-style:none;}
+.nav-links a{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--warm-grey);text-decoration:none;padding:0 16px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--off-white);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-lang{font-size:10.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--mid-grey);padding:7px 14px;border:1px solid var(--border);border-radius:4px;}
+.nav-shop{background:var(--off-white);color:var(--black);border:none;
+  padding:9px 22px;font-family:'Anton',sans-serif;font-size:13px;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.nav-shop:hover{background:var(--red);color:white;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--off-white);}
+
+/* HERO */
+.hero{position:relative;min-height:96vh;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;}
+/* left — editorial text panel */
+.hero-left{position:relative;z-index:1;background:var(--black);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:72px 60px;}
+/* scan line texture */
+.hero-left::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,0.012) 3px,rgba(255,255,255,0.012) 4px);
+  opacity:0.6;}
+.hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px;position:relative;}
+.he-bar{width:32px;height:2px;background:var(--red);}
+.he-text{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;
+  text-transform:uppercase;color:var(--red);}
+.hero-kron{font-family:'Anton',sans-serif;font-size:clamp(80px,10vw,160px);
+  line-height:0.9;letter-spacing:4px;text-transform:uppercase;
+  color:var(--off-white);margin-bottom:20px;position:relative;}
+.hero-kron .stroke{-webkit-text-stroke:1.5px var(--off-white);color:transparent;}
+.hero-tagline{font-family:'Inter',sans-serif;font-size:16px;font-weight:300;
+  letter-spacing:0.5px;line-height:1.9;color:var(--warm-grey);
+  max-width:380px;margin-bottom:44px;border-left:2px solid var(--red);padding-left:18px;}
+.hero-btns{display:flex;gap:0;margin-bottom:52px;}
+.btn-red{background:var(--red);color:white;border:none;
+  padding:16px 40px;font-family:'Anton',sans-serif;font-size:14px;letter-spacing:3px;
+  text-transform:uppercase;cursor:pointer;transition:all 0.25s;}
+.btn-red:hover{background:var(--red-lt);transform:translateX(3px);}
+.btn-ghost{background:transparent;color:var(--off-white);
+  border:1px solid var(--border-md);
+  padding:15px 36px;font-family:'Anton',sans-serif;font-size:14px;letter-spacing:3px;
+  text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.btn-ghost:hover{border-color:var(--off-white);background:rgba(240,237,232,0.05);}
+/* stats row */
+.hero-stats{display:flex;gap:0;border-top:1px solid var(--border);}
+.hs{padding:18px 28px 0;border-right:1px solid var(--border);}
+.hs:first-child{padding-left:0;}
+.hs:last-child{border-right:none;}
+.hs-val{font-family:'Anton',sans-serif;font-size:28px;letter-spacing:2px;color:var(--off-white);}
+.hs-label{font-size:9.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--mid-grey);margin-top:4px;}
+
+/* hero right — full-bleed image */
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;filter:brightness(0.75) contrast(1.05);transition:transform 8s ease;}
+.hero-right:hover img{transform:scale(1.04);}
+/* red slash overlay */
+.hero-right::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(to top,rgba(8,8,8,0.9),transparent);pointer-events:none;}
+.hero-price-tag{position:absolute;bottom:40px;right:32px;z-index:2;
+  background:var(--red);padding:12px 20px;text-align:center;}
+.hpt-label{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:4px;}
+.hpt-price{font-family:'Anton',sans-serif;font-size:28px;letter-spacing:2px;color:white;}
+.hpt-name{font-size:10.5px;font-weight:500;color:rgba(255,255,255,0.7);margin-top:4px;}
+
+/* TICKER */
+.ticker{background:var(--off-white);padding:14px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:1;}
+.ticker-track{display:inline-flex;animation:mar 18s linear infinite;}
+.ti-item{display:inline-flex;align-items:center;gap:16px;padding:0 24px;
+  font-family:'Anton',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--black);}
+.ti-sep{color:var(--red);font-size:18px;line-height:1;}
+@keyframes mar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* COLLECTIONS GRID */
+.collections{padding:80px 60px;background:var(--black);position:relative;z-index:1;}
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;}
+.sec-eyebrow{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.sec-eyebrow::after{content:'';flex:0 0 24px;height:1.5px;background:var(--red);}
+.sec-title{font-family:'Anton',sans-serif;font-size:clamp(32px,4vw,54px);
+  letter-spacing:2px;text-transform:uppercase;color:var(--off-white);}
+.sec-link{font-family:'Anton',sans-serif;font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--warm-grey);text-decoration:none;
+  display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border-md);
+  padding-bottom:4px;transition:all 0.2s;white-space:nowrap;}
+.sec-link:hover{color:var(--off-white);border-color:var(--off-white);}
+/* 7 collections in a 4+3 layout */
+.colls-main{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:4px;}
+.colls-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+.coll-item{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4;}
+.coll-item img{width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.65) grayscale(0.2);transition:all 0.6s;}
+.coll-item:hover img{transform:scale(1.06);filter:brightness(0.8) grayscale(0);}
+.coll-overlay{position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:20px 18px;}
+.co-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,0.9) 0%,rgba(8,8,8,0.2) 60%,transparent 100%);}
+.co-content{position:relative;z-index:1;}
+.co-name{font-family:'Anton',sans-serif;font-size:18px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--off-white);}
+.co-arrow{color:var(--red);font-size:16px;margin-top:6px;transition:transform 0.2s;}
+.coll-item:hover .co-arrow{transform:translateX(5px);}
+/* featured large tile */
+.coll-item.featured{aspect-ratio:2/3;}
+.coll-item.featured .co-name{font-size:26px;}
+
+/* PRODUCTS */
+.products{padding:80px 60px;background:var(--black-md);position:relative;z-index:1;}
+.prods-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:44px;}
+.prod-card{background:var(--black-panel);cursor:pointer;position:relative;
+  border:1px solid var(--border);transition:all 0.3s;}
+.prod-card:hover{border-color:rgba(240,237,232,0.25);transform:translateY(-3px);}
+.pc-img{aspect-ratio:3/4;overflow:hidden;position:relative;}
+.pc-img img{width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.8) grayscale(0.1);transition:all 0.5s;}
+.prod-card:hover .pc-img img{transform:scale(1.05);filter:brightness(0.95) grayscale(0);}
+.pc-badge{position:absolute;top:0;left:0;background:var(--red);
+  padding:4px 12px;font-family:'Anton',sans-serif;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:white;z-index:2;}
+.pc-wish{position:absolute;top:10px;right:10px;width:32px;height:32px;
+  background:rgba(8,8,8,0.8);border:1px solid var(--border);
+  font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  opacity:0;z-index:2;transition:all 0.2s;}
+.prod-card:hover .pc-wish{opacity:1;}
+.pc-wish:hover{background:var(--red);border-color:var(--red);}
+.pc-body{padding:16px 18px 20px;border-top:1px solid var(--border);}
+.pc-cat{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--mid-grey);margin-bottom:7px;}
+.pc-name{font-family:'Anton',sans-serif;font-size:16px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--off-white);margin-bottom:12px;line-height:1.3;}
+.pc-bottom{display:flex;align-items:center;justify-content:space-between;}
+.pc-price{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:1px;color:var(--off-white);}
+.pc-atc{background:transparent;color:var(--warm-grey);border:1px solid var(--border-md);
+  padding:7px 14px;font-family:'Anton',sans-serif;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.pc-atc:hover{background:var(--red);color:white;border-color:var(--red);}
+
+/* GENDER SPLIT */
+.gender-split{display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:var(--black);position:relative;z-index:1;}
+.gs-panel{position:relative;overflow:hidden;cursor:pointer;min-height:70vh;}
+.gs-panel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
+  filter:brightness(0.6) grayscale(0.15);transition:all 0.7s;}
+.gs-panel:hover img{transform:scale(1.05);filter:brightness(0.75) grayscale(0);}
+.gs-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:44px;}
+.gsc-grad{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,8,0.92) 0%,rgba(8,8,8,0.3) 50%,transparent 100%);}
+.gsc-inner{position:relative;z-index:1;}
+.gsc-label{font-size:9.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--red);margin-bottom:10px;}
+.gsc-title{font-family:'Anton',sans-serif;font-size:clamp(36px,5vw,72px);
+  letter-spacing:3px;text-transform:uppercase;color:var(--off-white);margin-bottom:16px;}
+.gsc-count{font-size:12px;font-weight:500;color:var(--warm-grey);margin-bottom:24px;}
+.gsc-btn{background:var(--off-white);color:var(--black);border:none;
+  padding:12px 28px;font-family:'Anton',sans-serif;font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;cursor:pointer;transition:all 0.2s;display:inline-block;}
+.gsc-btn:hover{background:var(--red);color:white;}
+/* red divider line */
+.gs-divider{position:absolute;left:50%;top:10%;bottom:10%;width:2px;background:var(--red);z-index:10;
+  transform:translateX(-50%);pointer-events:none;}
+
+/* CAPSULE STORY */
+.capsule-story{padding:80px 60px;background:var(--black-lt);position:relative;z-index:1;overflow:hidden;}
+.capsule-story::before{content:'KRONIEK';position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  font-family:'Anton',sans-serif;font-size:200px;letter-spacing:8px;
+  color:rgba(240,237,232,0.025);text-transform:uppercase;pointer-events:none;white-space:nowrap;}
+.cs-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.cs-left{}
+.cs-eyebrow{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.cs-eyebrow::after{content:'';flex:0 0 22px;height:1.5px;background:var(--red);}
+.cs-title{font-family:'Anton',sans-serif;font-size:clamp(36px,4.5vw,64px);
+  letter-spacing:2px;text-transform:uppercase;color:var(--off-white);
+  line-height:1.0;margin-bottom:24px;}
+.cs-title span{color:var(--red);}
+.cs-text{font-size:15px;font-weight:300;line-height:2;color:var(--warm-grey);
+  margin-bottom:32px;max-width:440px;}
+.cs-pillars{display:flex;flex-direction:column;gap:1px;margin-bottom:36px;}
+.cs-pillar{padding:14px 20px;border-left:3px solid transparent;
+  display:flex;align-items:center;gap:16px;transition:all 0.2s;cursor:default;}
+.cs-pillar:hover{border-left-color:var(--red);background:rgba(240,237,232,0.03);}
+.csp-num{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:2px;color:var(--light-grey);}
+.csp-text{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--warm-grey);}
+.cs-right{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.cs-img{overflow:hidden;}
+.cs-img img{width:100%;aspect-ratio:2/3;object-fit:cover;
+  filter:brightness(0.7) grayscale(0.1);transition:all 0.4s;}
+.cs-img:hover img{filter:brightness(0.9) grayscale(0);}
+.cs-img.offset{margin-top:40px;}
+
+/* NEWSLETTER */
+.newsletter{padding:80px 60px;background:var(--black);position:relative;z-index:1;overflow:hidden;}
+.newsletter::before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:var(--red);}
+.nl-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.nl-left{}
+.nl-title{font-family:'Anton',sans-serif;font-size:clamp(40px,5.5vw,80px);
+  letter-spacing:3px;text-transform:uppercase;color:var(--off-white);
+  line-height:0.95;margin-bottom:16px;}
+.nl-title span{color:var(--red);}
+.nl-sub{font-size:14px;font-weight:300;line-height:1.9;color:var(--warm-grey);max-width:360px;}
+.nl-right{}
+.nl-form{display:flex;gap:0;margin-bottom:12px;}
+.nl-input{flex:1;background:var(--black-md);border:1px solid var(--border-md);border-right:none;
+  padding:15px 20px;font-family:'Inter',sans-serif;font-size:13.5px;color:var(--off-white);
+  outline:none;transition:border-color 0.2s;letter-spacing:0.5px;}
+.nl-input:focus{border-color:var(--red);}
+.nl-input::placeholder{color:var(--mid-grey);}
+.nl-btn{background:var(--red);color:white;border:none;padding:15px 28px;
+  font-family:'Anton',sans-serif;font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background 0.2s;}
+.nl-btn:hover{background:var(--red-lt);}
+.nl-note{font-size:11px;color:var(--mid-grey);}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid var(--border);padding:60px 60px 28px;position:relative;z-index:1;}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;margin-bottom:52px;}
+.ft-logo{font-family:'Anton',sans-serif;font-size:28px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--off-white);margin-bottom:8px;}
+.ft-tagline{font-family:'Inter',sans-serif;font-size:9.5px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:block;}
+.ft-desc{font-size:12.5px;font-weight:300;color:var(--mid-grey);line-height:1.85;
+  max-width:220px;margin-bottom:20px;}
+.ft-langs{display:flex;gap:8px;}
+.ft-lang{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 11px;border:1px solid var(--border-md);color:var(--mid-grey);cursor:pointer;transition:all 0.2s;}
+.ft-lang:hover{border-color:var(--red);color:var(--red);}
+.ft-hd{font-family:'Anton',sans-serif;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--light-grey);margin-bottom:18px;}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.ft-links a{font-size:12.5px;font-weight:400;color:var(--mid-grey);text-decoration:none;transition:color 0.2s;}
+.ft-links a:hover{color:var(--off-white);}
+.ft-bot{border-top:1px solid var(--border);padding-top:24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.ft-copy{font-size:11px;color:var(--mid-grey);}
+.ft-fire{font-family:'Anton',sans-serif;font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--red);}
+
+/* MOBILE MENU */
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--black);z-index:200;
+  flex-direction:column;padding:28px;}
+.mobile-menu.open{display:flex;}
+.mm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px;}
+.mm-logo{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--off-white);}
+.mm-close{width:36px;height:36px;background:transparent;border:1px solid var(--border-md);
+  color:var(--off-white);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.mm-links{display:flex;flex-direction:column;flex:1;}
+.mm-links a{font-family:'Anton',sans-serif;font-size:36px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--off-white);text-decoration:none;
+  padding:14px 0;border-bottom:1px solid var(--border);transition:color 0.15s;}
+.mm-links a:hover{color:var(--red);}
+.mm-links a:last-child{border-bottom:none;}
+.mm-btns{margin-top:32px;display:flex;flex-direction:column;gap:10px;}
+.mm-shop{background:var(--red);color:white;border:none;padding:15px;
+  font-family:'Anton',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;}
+.mm-contact{background:transparent;color:var(--warm-grey);border:1px solid var(--border-md);
+  padding:13px;font-family:'Anton',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.85s ease,transform 0.85s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+.reveal.d5{transition-delay:.5s}.reveal.d6{transition-delay:.6s}
+.reveal.d7{transition-delay:.7s}.reveal.d8{transition-delay:.8s}
+
+/* TABLET */
+@media(max-width:1024px){
+  nav{padding:0 28px;}.nav-links{display:none;}.hamburger{display:flex;}.nav-lang{display:none;}
+  .hero{grid-template-columns:1fr;}.hero-left{padding:56px 28px;}
+  .hero-right{min-height:60vw;}
+  .collections{padding:64px 28px;}
+  .sec-header{flex-direction:column;align-items:flex-start;gap:14px;}
+  .colls-main{grid-template-columns:1fr 1fr;}.colls-sub{grid-template-columns:1fr 1fr 1fr;}
+  .products{padding:64px 28px;}.prods-grid{grid-template-columns:1fr 1fr;}
+  .gender-split{grid-template-columns:1fr;}.gs-divider{display:none;}
+  .gs-panel{min-height:70vw;}
+  .capsule-story{padding:64px 28px;}.cs-inner{grid-template-columns:1fr;gap:48px;}
+  .newsletter{padding:64px 28px;}.nl-inner{grid-template-columns:1fr;gap:44px;}
+  footer{padding:52px 28px 24px;}.ft-top{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;height:60px;}
+  .hero-left{padding:44px 20px;}
+  .hero-kron{font-size:clamp(64px,17vw,100px);}
+  .hero-btns{flex-direction:column;}.btn-red,.btn-ghost{width:100%;text-align:center;}
+  .hero-stats{flex-wrap:wrap;}.hs{padding:14px 16px 0;}
+  .collections{padding:52px 20px;}
+  .colls-main{grid-template-columns:1fr 1fr;gap:3px;}
+  .colls-sub{grid-template-columns:1fr 1fr;gap:3px;}
+  .products{padding:52px 20px;}.prods-grid{grid-template-columns:1fr 1fr;gap:4px;}
+  .capsule-story{padding:52px 20px;}.cs-right{grid-template-columns:1fr;gap:4px;}
+  .cs-img.offset{margin-top:0;}
+  .newsletter{padding:52px 20px;}
+  .nl-form{flex-direction:column;}
+  .nl-input{border-right:1px solid var(--border-md);border-radius:0;}
+  .nl-btn{width:100%;}
+  footer{padding:48px 20px 22px;}.ft-top{grid-template-columns:1fr 1fr;gap:24px;}
+  .ft-bot{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:480px){
+  .hero-kron{font-size:clamp(54px,15vw,86px);}
+  .prods-grid{grid-template-columns:1fr 1fr;gap:3px;}
+  .ft-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Announce -->
+<div class="announce">
+  <div class="announce-track" id="at">
+    <span class="at-item">Fashion for the Wild at Heart</span><span class="at-sep"> ◆ </span>
+    <span class="at-item">Free Shipping EU Orders</span><span class="at-sep"> ◆ </span>
+    <span class="at-item">New Season — Build Your Capsule</span><span class="at-sep"> ◆ </span>
+    <span class="at-item">Shop Men's & Women's Collections</span><span class="at-sep"> ◆ </span>
+    <span class="at-item">Fashion for the Wild at Heart</span><span class="at-sep"> ◆ </span>
+    <span class="at-item">Free Shipping EU Orders</span><span class="at-sep"> ◆ </span>
+    <span class="at-item">New Season — Build Your Capsule</span><span class="at-sep"> ◆ </span>
+    <span class="at-item">Shop Men's & Women's Collections</span><span class="at-sep"> ◆ </span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">KRONIEK</div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Collection</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-lang">EN / EUR</div>
+    <button class="nav-shop">Shop Now</button>
+    <button class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mm">
+  <div class="mm-top">
+    <div class="mm-logo">KRONIEK</div>
+    <button class="mm-close" onclick="closeMenu()">✕</button>
+  </div>
+  <nav class="mm-links">
+    <a href="#" onclick="closeMenu()">Home</a>
+    <a href="#" onclick="closeMenu()">Collection</a>
+    <a href="#" onclick="closeMenu()">Contact</a>
+  </nav>
+  <div class="mm-btns">
+    <button class="mm-shop" onclick="closeMenu()">Shop Now →</button>
+    <button class="mm-contact" onclick="closeMenu()">Contact</button>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="he-bar"></span><span class="he-text">New Season</span></div>
+    <div class="hero-kron">
+      KRON<span class="stroke">IEK</span>
+    </div>
+    <p class="hero-tagline">Fashion for the wild at heart. Build your capsule collection and adorn it with iconic pieces to create a style that's uniquely yours.</p>
+    <div class="hero-btns">
+      <button class="btn-red">Shop Collection →</button>
+      <button class="btn-ghost">Explore Looks</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-val">7</div><div class="hs-label">Collections</div></div>
+      <div class="hs"><div class="hs-val">EU</div><div class="hs-label">Ships From</div></div>
+      <div class="hs"><div class="hs-val">3</div><div class="hs-label">Languages</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/9e561483-1718-4293-8322-806b1b476beb.jpg&w=900&output=jpg" alt="KRONIEK Half-Zip Hoodie">
+    <div class="hero-price-tag">
+      <div class="hpt-label">Featured</div>
+      <div class="hpt-price">€39,99</div>
+      <div class="hpt-name">Half-Zip Hoodie</div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-track" id="mq">
+    <span class="ti-item">Sets<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Sweaters<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Shirts<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Trousers<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Jackets<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Accessories<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Wild at Heart<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Capsule Collection<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Sets<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Sweaters<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Shirts<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Trousers<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Jackets<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Accessories<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Wild at Heart<span class="ti-sep">◆</span></span>
+    <span class="ti-item">Capsule Collection<span class="ti-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- Collections -->
+<section class="collections">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-eyebrow">Categories</div>
+      <h2 class="sec-title">The Collections</h2>
+    </div>
+    <a href="#" class="sec-link">Shop All →</a>
+  </div>
+  <div class="colls-main">
+    <div class="coll-item reveal d1">
+      <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/collections/f53ab325-ec79-4186-a38b-c319f76646af.jpg&w=500&output=jpg" alt="Sets">
+      <div class="coll-overlay"><div class="co-grad"></div><div class="co-content"><div class="co-name">Sets</div><div class="co-arrow">→</div></div></div>
+    </div>
+    <div class="coll-item reveal d2">
+      <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/collections/8006361f-55d4-4a83-b00f-3ec9b83a09cd.jpg&w=500&output=jpg" alt="Sweaters">
+      <div class="coll-overlay"><div class="co-grad"></div><div class="co-content"><div class="co-name">Sweaters</div><div class="co-arrow">→</div></div></div>
+    </div>
+    <div class="coll-item reveal d3">
+      <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/collections/0a6484b4-cd10-4df3-84f5-791d683cf59d.jpg&w=500&output=jpg" alt="Shirts">
+      <div class="coll-overlay"><div class="co-grad"></div><div class="co-content"><div class="co-name">Shirts</div><div class="co-arrow">→</div></div></div>
+    </div>
+    <div class="coll-item reveal d4">
+      <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/collections/b973a718-4114-4788-bcd2-e3ecfd0f97c1.jpg&w=500&output=jpg" alt="Trousers">
+      <div class="coll-overlay"><div class="co-grad"></div><div class="co-content"><div class="co-name">Trousers</div><div class="co-arrow">→</div></div></div>
+    </div>
+  </div>
+  <div class="colls-sub">
+    <div class="coll-item reveal d5">
+      <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/collections/bc89825f-6edb-4a5b-8ad5-1caee200ca12.jpg&w=500&output=jpg" alt="Ladies Jackets">
+      <div class="coll-overlay"><div class="co-grad"></div><div class="co-content"><div class="co-name">Ladies Jackets</div><div class="co-arrow">→</div></div></div>
+    </div>
+    <div class="coll-item reveal d6">
+      <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/collections/c9cefd30-c34a-4384-a5fb-73a65a4f5a75.jpg&w=500&output=jpg" alt="Men's Jackets">
+      <div class="coll-overlay"><div class="co-grad"></div><div class="co-content"><div class="co-name">Men's Jackets</div><div class="co-arrow">→</div></div></div>
+    </div>
+    <div class="coll-item reveal d7">
+      <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/collections/49e19106-19bf-4c91-b4aa-fd2617a7ef1b.jpg&w=500&output=jpg" alt="Accessories">
+      <div class="coll-overlay"><div class="co-grad"></div><div class="co-content"><div class="co-name">Accessories</div><div class="co-arrow">→</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-eyebrow">Featured</div>
+      <h2 class="sec-title">Shop the Drop</h2>
+    </div>
+    <a href="#" class="sec-link">View All →</a>
+  </div>
+  <div class="prods-grid">
+
+    <div class="prod-card reveal d1">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/9e561483-1718-4293-8322-806b1b476beb.jpg&w=600&output=jpg" alt="Half-Zip Hoodie">
+        <div class="pc-badge">Featured</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Sweaters</div>
+        <div class="pc-name">Half-Zip Hoodie</div>
+        <div class="pc-bottom">
+          <div class="pc-price">€39,99</div>
+          <button class="pc-atc">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d2">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/77389c81-2b83-4186-94f6-5bc6d0935377.jpg&w=600&output=jpg" alt="Baseball Cap">
+        <div class="pc-badge">Accessories</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Accessories</div>
+        <div class="pc-name">Baseball Cap</div>
+        <div class="pc-bottom">
+          <div class="pc-price">€7,99</div>
+          <button class="pc-atc">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d3">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/c3687ace-7538-4255-9f08-17a992ed696e.jpg&w=600&output=jpg" alt="Casual Sweat Pants">
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Trousers</div>
+        <div class="pc-name">Casual Sweat Pants</div>
+        <div class="pc-bottom">
+          <div class="pc-price">€27,99</div>
+          <button class="pc-atc">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d4">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/46e39829-6dc5-45b7-bfe2-bc8d3bd25cb0.jpg&w=600&output=jpg" alt="Cotton Shorts">
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Trousers</div>
+        <div class="pc-name">Cotton Shorts</div>
+        <div class="pc-bottom">
+          <div class="pc-price">€26,99</div>
+          <button class="pc-atc">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d5">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/6d009ef1-518d-4b51-ae9e-4849b59bf183.jpg&w=600&output=jpg" alt="Cross Necklace">
+        <div class="pc-badge">Accessories</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Accessories</div>
+        <div class="pc-name">Ketting met Kruishanger</div>
+        <div class="pc-bottom">
+          <div class="pc-price">€12,99</div>
+          <button class="pc-atc">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d6">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/307b0c10-69a7-4240-a79e-872e1a71f67e.jpg&w=600&output=jpg" alt="Hoodie">
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Sweaters</div>
+        <div class="pc-name">Half-Zip Hoodie</div>
+        <div class="pc-bottom">
+          <div class="pc-price">€39,99</div>
+          <button class="pc-atc">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d7">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/8429033b-0516-48c0-a8b7-b1ceec49cae9.jpg&w=600&output=jpg" alt="Hoodie Detail">
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Sweaters</div>
+        <div class="pc-name">Half-Zip Hoodie</div>
+        <div class="pc-bottom">
+          <div class="pc-price">€39,99</div>
+          <button class="pc-atc">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d8">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/a62fc651-e0d6-46a0-8350-97f9a3bfc583.jpg&w=600&output=jpg" alt="Set">
+        <div class="pc-badge">Sets</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Sets</div>
+        <div class="pc-name">Embroidered Set</div>
+        <div class="pc-bottom">
+          <div class="pc-price">Shop</div>
+          <button class="pc-atc">View</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Gender Split -->
+<section class="gender-split">
+  <div class="gs-divider"></div>
+  <div class="gs-panel">
+    <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/a62fc651-e0d6-46a0-8350-97f9a3bfc583.jpg&w=800&output=jpg" alt="Men's Collection">
+    <div class="gs-content">
+      <div class="gsc-grad"></div>
+      <div class="gsc-inner">
+        <div class="gsc-label">For Him</div>
+        <div class="gsc-title">Men's Collection</div>
+        <div class="gsc-count">Jackets · Sets · Shirts · Trousers</div>
+        <button class="gsc-btn">Shop Men →</button>
+      </div>
+    </div>
+  </div>
+  <div class="gs-panel">
+    <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/9e561483-1718-4293-8322-806b1b476beb.jpg&w=800&output=jpg" alt="Women's Collection">
+    <div class="gs-content">
+      <div class="gsc-grad"></div>
+      <div class="gsc-inner">
+        <div class="gsc-label">For Her</div>
+        <div class="gsc-title">Women's Collection</div>
+        <div class="gsc-count">Jackets · Sets · Sweaters · Accessories</div>
+        <button class="gsc-btn">Shop Women →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Capsule Story -->
+<section class="capsule-story">
+  <div class="cs-inner">
+    <div class="cs-left reveal">
+      <div class="cs-eyebrow">The Philosophy</div>
+      <h2 class="cs-title">Build Your<br><span>Capsule.</span></h2>
+      <p class="cs-text">KRONIEK — Dutch for Chronicle. Every piece tells a story. Every outfit is a chapter. We create fashion for those who wear their identity, not just their clothes.</p>
+      <div class="cs-pillars">
+        <div class="cs-pillar">
+          <div class="csp-num">01</div>
+          <div class="csp-text">Capsule Wardrobe Essentials</div>
+        </div>
+        <div class="cs-pillar">
+          <div class="csp-num">02</div>
+          <div class="csp-text">Iconic Statement Pieces</div>
+        </div>
+        <div class="cs-pillar">
+          <div class="csp-num">03</div>
+          <div class="csp-text">Wild at Heart Identity</div>
+        </div>
+      </div>
+      <button class="btn-red" style="width:fit-content;">Explore the Story →</button>
+    </div>
+    <div class="cs-right reveal d2">
+      <div class="cs-img">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/611c0f40-0086-495b-b540-929dde76d65e.jpg&w=500&output=jpg" alt="Kroniek Look">
+      </div>
+      <div class="cs-img offset">
+        <img src="https://wsrv.nl/?url=kroniek-clothing.myshopify.com/cdn/shop/files/926eff9e-ccd8-44cf-a407-999f704ddaee.jpg&w=500&output=jpg" alt="Kroniek Look 2">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="nl-inner">
+    <div class="nl-left reveal">
+      <h2 class="nl-title">Get<br>On The<br><span>List.</span></h2>
+      <p class="nl-sub">Exclusive drops, early access and new season launches. For the wild at heart.</p>
+    </div>
+    <div class="nl-right reveal d2">
+      <div class="nl-form">
+        <input type="email" class="nl-input" placeholder="your@email.com">
+        <button class="nl-btn">Subscribe</button>
+      </div>
+      <div class="nl-note">No spam. Unsubscribe anytime.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">KRONIEK</div>
+      <span class="ft-tagline">Fashion for the Wild at Heart</span>
+      <p class="ft-desc">Belgian capsule clothing brand. Sets, sweaters, jackets, accessories — built for those who live boldly.</p>
+      <div class="ft-langs">
+        <div class="ft-lang">EN</div>
+        <div class="ft-lang">FR</div>
+        <div class="ft-lang">NL</div>
+      </div>
+    </div>
+    <div>
+      <div class="ft-hd">Shop</div>
+      <ul class="ft-links">
+        <li><a href="#">All Collections</a></li>
+        <li><a href="#">Sets</a></li>
+        <li><a href="#">Sweaters</a></li>
+        <li><a href="#">Jackets</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-hd">Gender</div>
+      <ul class="ft-links">
+        <li><a href="#">Men's Collection</a></li>
+        <li><a href="#">Women's Collection</a></li>
+        <li><a href="#">Sets</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-hd">Info</div>
+      <ul class="ft-links">
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-copy">© 2026 KRONIEK. All rights reserved. Powered by Shopify.</div>
+    <div class="ft-fire">🔥 FIRE</div>
+    <div class="ft-copy">Belgium · EU Shipping · EN / FR / NL</div>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}),{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const at=document.getElementById('at');at.innerHTML+=at.innerHTML;
+const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
+document.querySelectorAll('.pc-wish').forEach(b=>{
+  b.addEventListener('click',e=>{e.stopPropagation();
+    b.textContent=b.textContent==='♡'?'♥':'♡';
+    b.style.background=b.textContent==='♥'?'var(--red)':'';
+    b.style.borderColor=b.textContent==='♥'?'var(--red)':'';});
+});
+document.querySelectorAll('.pc-atc').forEach(b=>{
+  b.addEventListener('click',()=>{const o=b.textContent;
+    b.textContent='✓';b.style.background='var(--red)';b.style.color='white';b.style.borderColor='var(--red)';
+    setTimeout(()=>{b.textContent=o;b.style.background='';b.style.color='';b.style.borderColor='';},1800);});
+});
+function openMenu(){document.getElementById('mm').classList.add('open');document.body.style.overflow='hidden';}
+function closeMenu(){document.getElementById('mm').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+</script>
+</body>
+</html>
